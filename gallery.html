@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Biu Forum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .mobile-nav-transition { transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .category-btn { transition: all 0.3s ease; }
+        .category-btn.active { background: #16a34a; color: white; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 1.5rem; height: 300px; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: flex-end; padding: 24px; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; }
+        .lightbox img { max-width: 100%; max-height: 100%; }
+        .lightbox-caption { color: white; margin-top: 16px; text-align: center; font-size: 16px; }
+        .lightbox-close { position: absolute; top: 24px; right: 24px; color: white; font-size: 32px; cursor: pointer; z-index: 1001; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); color: white; font-size: 32px; cursor: pointer; padding: 16px; }
+        .lightbox-prev { left: 24px; }
+        .lightbox-next { right: 24px; }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <div id="mobileMenu" class="fixed inset-0 z-[100] bg-green-950 mobile-nav-transition translate-x-full lg:hidden flex flex-col p-8">
+        <div class="flex justify-between items-center mb-16">
+            <span class="text-white font-bold text-xl">Biu Forum</span>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col gap-8 text-3xl font-bold text-green-100/50">
+            <a href="index.html" onclick="toggleMenu()" class="hover:text-white transition">Home</a>
+            <a href="heritage.html" onclick="toggleMenu()" class="hover:text-white transition">Heritage</a>
+            <a href="news.html" onclick="toggleMenu()" class="hover:text-white transition">News</a>
+            <a href="events.html" onclick="toggleMenu()" class="hover:text-white transition">Events</a>
+            <a href="gallery.html" onclick="toggleMenu()" class="hover:text-white transition">Gallery</a>
+            <a href="admin/login.html" onclick="toggleMenu()" class="hover:text-white transition">Admin</a>
+        </nav>
+        <div class="mt-auto border-t border-white/10 pt-8">
+            <p class="text-green-400 text-sm font-bold uppercase mb-4 tracking-widest">Connect With Us</p>
+            <a href="tel:+234706758933" class="text-white text-xl font-bold tracking-tight">+234 706 758 9333</a>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-100 px-6 lg:px-20 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-lg shadow-green-200"><i class="fas fa-globe-africa"></i></div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-none tracking-tight">Biu Forum</h1>
+                    <p class="text-[10px] text-green-600 font-bold uppercase tracking-widest">Official Platform</p>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-500">
+                <a href="index.html" class="hover:text-green-700 transition">Home</a>
+                <a href="heritage.html" class="hover:text-green-700 transition">Heritage</a>
+                <a href="news.html" class="hover:text-green-700 transition">News</a>
+                <a href="events.html" class="hover:text-green-700 transition">Events</a>
+                <a href="gallery.html" class="text-green-700">Gallery</a>
+                <a href="tel:+234706758933" class="text-slate-900 border-l pl-6 border-slate-200"><i class="fas fa-phone mr-2 text-green-600"></i>+234 706 758 9333</a>
+                <a href="admin/login.html" class="bg-green-700 text-white px-8 py-3 rounded-full hover:bg-slate-900 transition-all shadow-lg shadow-green-100">Admin</a>
+            </div>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-2xl text-slate-800"><i class="fas fa-bars-staggered"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-6 lg:px-20 bg-gradient-to-b from-purple-50 to-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-purple-100 px-4 py-2 rounded-full text-purple-700 text-xs font-bold uppercase tracking-widest mb-6">
+                <i class="fas fa-images"></i> Visual Memories
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">Photo Gallery</h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto">Explore memorable moments from community events, cultural celebrations, and development projects.</p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 lg:px-20 max-w-7xl mx-auto">
+        <div class="mb-12">
+            <h3 class="text-lg font-bold mb-6 text-slate-900">Filter by Category</h3>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="filterGallery('all')" class="category-btn active px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-green-700 bg-green-700 text-white">All Photos</button>
+                <button onclick="filterGallery('events')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Events</button>
+                <button onclick="filterGallery('culture')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Culture</button>
+                <button onclick="filterGallery('projects')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Projects</button>
+                <button onclick="filterGallery('community')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Community</button>
+            </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryContainer">
+            <div class="gallery-item" onclick="openLightbox(0)" data-category="events">
+                <img src="https://images.unsplash.com/photo-1540575467063-178f50002cce?q=80&w=500&auto=format&fit=crop" alt="Community Gathering">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Community Gathering</h4>
+                        <p class="text-white/80 text-sm">February 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(1)" data-category="culture">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=500&auto=format&fit=crop" alt="Traditional Festival">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Traditional Festival</h4>
+                        <p class="text-white/80 text-sm">Cultural Celebration</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(2)" data-category="projects">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=500&auto=format&fit=crop" alt="Infrastructure Project">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Infrastructure Development</h4>
+                        <p class="text-white/80 text-sm">Community Development</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(3)" data-category="events">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=500&auto=format&fit=crop" alt="Conference">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Leadership Conference</h4>
+                        <p class="text-white/80 text-sm">January 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(4)" data-category="culture">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=500&auto=format&fit=crop" alt="Cultural Arts">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Traditional Arts</h4>
+                        <p class="text-white/80 text-sm">Heritage Preservation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(5)" data-category="community">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=500&auto=format&fit=crop" alt="Community Service">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Community Service</h4>
+                        <p class="text-white/80 text-sm">Social Impact</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(6)" data-category="education">
+                <img src="https://images.unsplash.com/photo-1427504494785-cdea0d4ea4a0?q=80&w=500&auto=format&fit=crop" alt="Educational Programs">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Educational Programs</h4>
+                        <p class="text-white/80 text-sm">Learning & Development</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(7)" data-category="projects">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=500&auto=format&fit=crop" alt="Charity Event">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Community Welfare</h4>
+                        <p class="text-white/80 text-sm">Social Responsibility</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(8)" data-category="community">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=500&auto=format&fit=crop" alt="Youth Programs">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Youth Empowerment</h4>
+                        <p class="text-white/80 text-sm">Future Leaders</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(9)" data-category="culture">
+                <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2e7c50?q=80&w=500&auto=format&fit=crop" alt="Heritage">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Heritage Site</h4>
+                        <p class="text-white/80 text-sm">Historical Significance</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(10)" data-category="events">
+                <img src="https://images.unsplash.com/photo-1511278103619-e0834ad78501?q=80&w=500&auto=format&fit=crop" alt="Festival Celebration">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Festival Celebration</h4>
+                        <p class="text-white/80 text-sm">Cultural Expression</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(11)" data-category="projects">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=500&auto=format&fit=crop" alt="Development Initiative">
+                <div class="gallery-overlay">
+                    <div>
+                        <h4 class="text-white font-bold text-lg">Development Initiative</h4>
+                        <p class="text-white/80 text-sm">Progress & Growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-16">
+            <button class="bg-slate-900 text-white px-12 py-4 rounded-full font-bold hover:bg-green-700 transition-all">Load More Photos</button>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></span>
+        <span class="lightbox-nav lightbox-prev" onclick="prevImage()"><i class="fas fa-chevron-left"></i></span>
+        <div class="lightbox-content fade-in">
+            <img src="" alt="" id="lightboxImage">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+        <span class="lightbox-nav lightbox-next" onclick="nextImage()"><i class="fas fa-chevron-right"></i></span>
+    </div>
+
+    <section class="py-32 px-6 lg:px-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl lg:text-5xl font-black mb-6 text-slate-900">Share Your Photos</h2>
+            <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto">Have memorable photos from Biu events or community activities? We'd love to feature them in our gallery.</p>
+            <button class="bg-green-700 text-white px-12 py-4 rounded-full font-bold hover:bg-green-800 transition-all">Submit Your Photos</button>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-24 px-6 lg:px-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-4 gap-16">
+            <div class="col-span-1 lg:col-span-2">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="h-12 w-12 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-xl"><i class="fas fa-globe-africa"></i></div>
+                    <span class="text-white font-black text-2xl tracking-tighter">Biu Forum</span>
+                </div>
+                <p class="max-w-sm text-lg mb-10 leading-relaxed font-light italic">"Uniting the Biu community across Nigeria and the Diaspora."</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Platform</h5>
+                <ul class="space-y-4 text-sm font-semibold">
+                    <li><a href="index.html" class="hover:text-green-400 transition">Home</a></li>
+                    <li><a href="gallery.html" class="hover:text-green-400 transition">Gallery</a></li>
+                    <li><a href="events.html" class="hover:text-green-400 transition">Events</a></li>
+                    <li><a href="news.html" class="hover:text-green-400 transition">News</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Support</h5>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <i class="fas fa-phone text-green-500 mt-1"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-1">Call</p>
+                            <a href="tel:+234706758933" class="text-white font-bold hover:text-green-400 transition">+234 706 758 9333</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-24 pt-10 text-center text-[10px] font-bold uppercase tracking-[0.2em]">
+            <p>© 2026 Biu Forum Platform. Celebrating our community through photography.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentImageIndex = 0;
+        const galleryData = [
+            { src: 'https://images.unsplash.com/photo-1540575467063-178f50002cce?q=80&w=1000&auto=format&fit=crop', title: 'Community Gathering', date: 'February 2026' },
+            { src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop', title: 'Traditional Festival', date: 'Cultural Celebration' },
+            { src: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop', title: 'Infrastructure Development', date: 'Community Development' },
+            { src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop', title: 'Leadership Conference', date: 'January 2026' },
+            { src: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop', title: 'Traditional Arts', date: 'Heritage Preservation' },
+            { src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop', title: 'Community Service', date: 'Social Impact' },
+            { src: 'https://images.unsplash.com/photo-1427504494785-cdea0d4ea4a0?q=80&w=1000&auto=format&fit=crop', title: 'Educational Programs', date: 'Learning & Development' },
+            { src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop', title: 'Community Welfare', date: 'Social Responsibility' },
+            { src: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop', title: 'Youth Empowerment', date: 'Future Leaders' },
+            { src: 'https://images.unsplash.com/photo-1532619675605-1ede6c2e7c50?q=80&w=1000&auto=format&fit=crop', title: 'Heritage Site', date: 'Historical Significance' },
+            { src: 'https://images.unsplash.com/photo-1511278103619-e0834ad78501?q=80&w=1000&auto=format&fit=crop', title: 'Festival Celebration', date: 'Cultural Expression' },
+            { src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop', title: 'Development Initiative', date: 'Progress & Growth' }
+        ];
+
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('translate-x-full');
+        }
+
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.category-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active', 'border-green-700', 'bg-green-700', 'text-white'));
+            event.target.classList.add('active', 'border-green-700', 'bg-green-700', 'text-white');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const image = galleryData[index];
+            document.getElementById('lightboxImage').src = image.src;
+            document.getElementById('lightboxCaption').innerHTML = `<h4 class="font-bold text-xl">${image.title}</h4><p class="text-white/80">${image.date}</p>`;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryData.length;
+            const image = galleryData[currentImageIndex];
+            document.getElementById('lightboxImage').src = image.src;
+            document.getElementById('lightboxCaption').innerHTML = `<h4 class="font-bold text-xl">${image.title}</h4><p class="text-white/80">${image.date}</p>`;
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryData.length) % galleryData.length;
+            const image = galleryData[currentImageIndex];
+            document.getElementById('lightboxImage').src = image.src;
+            document.getElementById('lightboxCaption').innerHTML = `<h4 class="font-bold text-xl">${image.title}</h4><p class="text-white/80">${image.date}</p>`;
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+    </script>
+
+</body>
+</html>

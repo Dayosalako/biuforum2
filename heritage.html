@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage & Culture | Biu Forum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .mobile-nav-transition { transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .timeline-item { position: relative; padding-left: 40px; }
+        .timeline-item::before { content: ''; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #16a34a; border: 4px solid white; box-shadow: 0 0 0 4px #16a34a; }
+        .timeline-item::after { content: ''; position: absolute; left: 8px; top: 20px; width: 4px; height: 100%; background: #d1d5db; }
+        .timeline-item:last-child::after { display: none; }
+        .scroll-animation { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <div id="mobileMenu" class="fixed inset-0 z-[100] bg-green-950 mobile-nav-transition translate-x-full lg:hidden flex flex-col p-8">
+        <div class="flex justify-between items-center mb-16">
+            <span class="text-white font-bold text-xl">Biu Forum</span>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col gap-8 text-3xl font-bold text-green-100/50">
+            <a href="index.html" onclick="toggleMenu()" class="hover:text-white transition">Home</a>
+            <a href="heritage.html" onclick="toggleMenu()" class="hover:text-white transition">Heritage</a>
+            <a href="news.html" onclick="toggleMenu()" class="hover:text-white transition">News</a>
+            <a href="events.html" onclick="toggleMenu()" class="hover:text-white transition">Events</a>
+            <a href="gallery.html" onclick="toggleMenu()" class="hover:text-white transition">Gallery</a>
+            <a href="admin/login.html" onclick="toggleMenu()" class="hover:text-white transition">Admin</a>
+        </nav>
+        <div class="mt-auto border-t border-white/10 pt-8">
+            <p class="text-green-400 text-sm font-bold uppercase mb-4 tracking-widest">Connect With Us</p>
+            <a href="tel:+234706758933" class="text-white text-xl font-bold tracking-tight">+234 706 758 9333</a>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-100 px-6 lg:px-20 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-lg shadow-green-200"><i class="fas fa-globe-africa"></i></div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-none tracking-tight">Biu Forum</h1>
+                    <p class="text-[10px] text-green-600 font-bold uppercase tracking-widest">Official Platform</p>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-500">
+                <a href="index.html" class="hover:text-green-700 transition">Home</a>
+                <a href="heritage.html" class="text-green-700">Heritage</a>
+                <a href="news.html" class="hover:text-green-700 transition">News</a>
+                <a href="events.html" class="hover:text-green-700 transition">Events</a>
+                <a href="gallery.html" class="hover:text-green-700 transition">Gallery</a>
+                <a href="tel:+234706758933" class="text-slate-900 border-l pl-6 border-slate-200"><i class="fas fa-phone mr-2 text-green-600"></i>+234 706 758 9333</a>
+                <a href="admin/login.html" class="bg-green-700 text-white px-8 py-3 rounded-full hover:bg-slate-900 transition-all shadow-lg shadow-green-100">Admin</a>
+            </div>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-2xl text-slate-800"><i class="fas fa-bars-staggered"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-6 lg:px-20 bg-gradient-to-b from-green-50 to-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-green-100 px-4 py-2 rounded-full text-green-700 text-xs font-bold uppercase tracking-widest mb-6">
+                <i class="fas fa-leaf"></i> Our Stories & Traditions
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">Our Heritage & Culture</h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto">Preserving the rich history, traditions, and values that define the Biu people for generations to come.</p>
+        </div>
+    </header>
+
+    <section class="py-32 px-6 lg:px-20 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-20 items-center mb-32">
+            <div class="relative order-2 lg:order-1">
+                <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2e7c50?q=80&w=2070&auto=format&fit=crop" class="rounded-[2rem] shadow-2xl" alt="Biu Heritage">
+                <div class="absolute -bottom-10 -right-10 bg-green-700 p-8 rounded-[2rem] shadow-2xl hidden md:block text-white">
+                    <p class="text-5xl font-black mb-2 leading-none">500+</p>
+                    <p class="text-sm font-bold uppercase tracking-widest">Years of History</p>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 scroll-animation">
+                <h2 class="text-green-700 font-extrabold text-sm uppercase tracking-widest mb-6 border-l-4 border-green-600 pl-4">Historical Foundation</h2>
+                <h3 class="text-4xl lg:text-5xl font-black text-slate-900 mb-8 leading-tight">A Legacy of Strong Leadership</h3>
+                <p class="text-slate-600 text-lg leading-relaxed mb-6 font-medium">
+                    The Biu Emirate stands as one of the most historically significant regions in northern Nigeria. With roots tracing back over five centuries, our people have maintained a strong cultural identity while adapting to modern times.
+                </p>
+                <p class="text-slate-600 text-lg leading-relaxed mb-8 font-medium">
+                    Under the wise leadership of successive rulers and the support of our community members, Biu has been a beacon of stability, cultural preservation, and progressive development. The Emirate is known for its respect for traditional institutions while embracing modern governance and education.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-check-circle text-green-700 text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Strong Traditional Leadership</h4>
+                            <p class="text-slate-600">A council-based system ensuring inclusive decision-making and community welfare.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-check-circle text-green-700 text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Preservation of Culture</h4>
+                            <p class="text-slate-600">Active efforts to maintain traditions, languages, and customary practices.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-check-circle text-green-700 text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Community Values</h4>
+                            <p class="text-slate-600">Unity, respect, mutual aid, and collective progress define our society.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-green-700 font-extrabold text-sm uppercase tracking-widest mb-6">Core Values</h2>
+                <h3 class="text-4xl lg:text-5xl font-black text-slate-900 mb-8">Principles That Guide Us</h3>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">The foundational values that have shaped Biu society and continue to inspire our actions today.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-[2rem] p-8 shadow-lg hover-lift scroll-animation">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-700 text-3xl mb-6">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">Unity & Brotherhood</h4>
+                    <p class="text-slate-600 leading-relaxed">We stand together as one people, supporting each other through challenges and celebrating successes collectively.</p>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-lg hover-lift scroll-animation">
+                    <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-700 text-3xl mb-6">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">Respect & Honor</h4>
+                    <p class="text-slate-600 leading-relaxed">Honor for our elders, respect for traditions, and recognition of authority established through wisdom and service.</p>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-lg hover-lift scroll-animation">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-700 text-3xl mb-6">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">Knowledge & Education</h4>
+                    <p class="text-slate-600 leading-relaxed">We value learning, both traditional wisdom and modern education, as keys to individual and collective progress.</p>
+                </div>
+
+                <div class="bg-white rounded-[2rem] p-8 shadow-lg hover-lift scroll-animation">
+                    <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-700 text-3xl mb-6">
+                        <i class="fas fa-earth-africa"></i>
+                    </div>
+                    <h4 class="text-2xl font-black mb-3">Integrity & Justice</h4>
+                    <p class="text-slate-600 leading-relaxed">We uphold fairness, truthfulness, and accountability in all dealings, ensuring justice for all members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 max-w-7xl mx-auto">
+        <div class="mb-20">
+            <h2 class="text-green-700 font-extrabold text-sm uppercase tracking-widest mb-6 border-l-4 border-green-600 pl-4">Historical Timeline</h2>
+            <h3 class="text-4xl lg:text-5xl font-black text-slate-900">Our Journey Through Time</h3>
+        </div>
+
+        <div class="max-w-3xl">
+            <div class="timeline-item scroll-animation">
+                <h4 class="text-2xl font-black mb-2">1500s - Foundation Era</h4>
+                <p class="text-slate-600 leading-relaxed">The Biu Emirate emerges as a powerful state in the region, with strong administrative systems and strategic trade routes. Traditional leadership structures are established.</p>
+            </div>
+
+            <div class="timeline-item scroll-animation" style="animation-delay: 0.1s;">
+                <h4 class="text-2xl font-black mb-2">1800s - Period of Consolidation</h4>
+                <p class="text-slate-600 leading-relaxed">Biu strengthens its position in the region, with the emirate becoming known for its agricultural prosperity and craft industries. Cultural institutions flourish.</p>
+            </div>
+
+            <div class="timeline-item scroll-animation" style="animation-delay: 0.2s;">
+                <h4 class="text-2xl font-black mb-2">Early 1900s - Colonial Period</h4>
+                <p class="text-slate-600 leading-relaxed">The Emirate navigates the colonial period while maintaining its cultural identity. Educational institutions are established, blending traditional and modern learning.</p>
+            </div>
+
+            <div class="timeline-item scroll-animation" style="animation-delay: 0.3s;">
+                <h4 class="text-2xl font-black mb-2">1960-2000 - Modern Development</h4>
+                <p class="text-slate-600 leading-relaxed">Post-independence, Biu embraces development projects while preserving traditions. Healthcare, education, and infrastructure improvements enhance community life.</p>
+            </div>
+
+            <div class="timeline-item scroll-animation" style="animation-delay: 0.4s;">
+                <h4 class="text-2xl font-black mb-2">2000-Present - Digital Era</h4>
+                <p class="text-slate-600 leading-relaxed">The Biu Forum platform represents our commitment to modern communication and global connection. We unite our people locally and across the diaspora while honoring our heritage.</p>
+            </div>
+
+            <div class="timeline-item scroll-animation" style="animation-delay: 0.5s;">
+                <h4 class="text-2xl font-black mb-2">Future Vision</h4>
+                <p class="text-slate-600 leading-relaxed">Continuing to balance progress with tradition, we envision a Biu that thrives economically, educationally, and culturally while maintaining our core values and identity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-green-700 font-extrabold text-sm uppercase tracking-widest mb-6">Cultural Traditions</h2>
+                <h3 class="text-4xl lg:text-5xl font-black text-slate-900">Living Traditions</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-[2rem] overflow-hidden hover-lift shadow-lg scroll-animation">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Traditional Festival">
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black mb-3">Annual Festivals</h4>
+                        <p class="text-slate-600 mb-4 leading-relaxed">Celebrate the rhythm of our calendar with vibrant festivals that showcase music, dance, and culinary traditions passed down through generations.</p>
+                        <span class="text-green-700 font-bold text-sm">Learn More <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] overflow-hidden hover-lift shadow-lg scroll-animation">
+                    <img src="https://images.unsplash.com/photo-1578926078328-123456789012?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Traditional Craft">
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black mb-3">Crafts & Arts</h4>
+                        <p class="text-slate-600 mb-4 leading-relaxed">Discover the artistry of traditional weaving, pottery, leather work, and beadmaking that represent the creativity and skill of our artisans.</p>
+                        <span class="text-green-700 font-bold text-sm">Learn More <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] overflow-hidden hover-lift shadow-lg scroll-animation">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Traditional Music">
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black mb-3">Music & Dance</h4>
+                        <p class="text-slate-600 mb-4 leading-relaxed">Experience the rhythms, melodies, and movements that tell stories of our people—from ancient ceremonies to contemporary celebrations.</p>
+                        <span class="text-green-700 font-bold text-sm">Learn More <i class="fas fa-arrow-right ml-2 text-xs"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="scroll-animation">
+                <h2 class="text-green-700 font-extrabold text-sm uppercase tracking-widest mb-6 border-l-4 border-green-600 pl-4">Leadership Structure</h2>
+                <h3 class="text-4xl lg:text-5xl font-black text-slate-900 mb-8">Traditional Governance</h3>
+                <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                    The Biu leadership structure reflects our commitment to inclusive governance and respect for traditional institutions. Our council-based system ensures that decisions benefit all members of the community.
+                </p>
+                <div class="space-y-6">
+                    <div class="border-l-4 border-green-600 pl-6">
+                        <h4 class="font-black text-lg mb-2">The Emir Council</h4>
+                        <p class="text-slate-600">Highest authority body ensuring strategic direction and welfare of the Emirate.</p>
+                    </div>
+                    <div class="border-l-4 border-amber-500 pl-6">
+                        <h4 class="font-black text-lg mb-2">District Councils</h4>
+                        <p class="text-slate-600">Regional bodies handling local matters and community development initiatives.</p>
+                    </div>
+                    <div class="border-l-4 border-purple-600 pl-6">
+                        <h4 class="font-black text-lg mb-2">Community Elders</h4>
+                        <p class="text-slate-600">Custodians of wisdom and tradition, guiding cultural preservation efforts.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative scroll-animation" style="animation-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2000&auto=format&fit=crop" class="rounded-[2rem] shadow-2xl" alt="Leadership">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 bg-gradient-to-r from-green-700 to-green-800 text-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl lg:text-5xl font-black mb-6">Preserve Our Heritage Together</h2>
+            <p class="text-xl text-green-100 mb-10 max-w-2xl mx-auto">Help us document, celebrate, and preserve the stories, traditions, and legacy of the Biu people for future generations.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-green-700 px-12 py-4 rounded-2xl font-bold text-lg hover:bg-green-50 transition shadow-lg">Share a Story</button>
+                <a href="gallery.html" class="bg-white/20 border-2 border-white text-white px-12 py-4 rounded-2xl font-bold text-lg hover:bg-white/30 transition">View Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-24 px-6 lg:px-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-4 gap-16">
+            <div class="col-span-1 lg:col-span-2">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="h-12 w-12 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-xl"><i class="fas fa-globe-africa"></i></div>
+                    <span class="text-white font-black text-2xl tracking-tighter">Biu Forum</span>
+                </div>
+                <p class="max-w-sm text-lg mb-10 leading-relaxed font-light italic">"Uniting the Biu community across Nigeria and the Diaspora."</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Platform</h5>
+                <ul class="space-y-4 text-sm font-semibold">
+                    <li><a href="index.html" class="hover:text-green-400 transition">Home</a></li>
+                    <li><a href="heritage.html" class="hover:text-green-400 transition">Heritage</a></li>
+                    <li><a href="news.html" class="hover:text-green-400 transition">News</a></li>
+                    <li><a href="events.html" class="hover:text-green-400 transition">Events</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Support</h5>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <i class="fas fa-phone text-green-500 mt-1"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-1">Call</p>
+                            <a href="tel:+234706758933" class="text-white font-bold hover:text-green-400 transition">+234 706 758 9333</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-24 pt-10 text-center text-[10px] font-bold uppercase tracking-[0.2em]">
+            <p>© 2026 Biu Forum Platform. Preserving Heritage. Building Future.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        function observeScroll() {
+            const elements = document.querySelectorAll('.scroll-animation');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', observeScroll);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Announcements | Biu Forum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .mobile-nav-transition { transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .category-btn { transition: all 0.3s ease; }
+        .category-btn.active { background: #16a34a; color: white; }
+        .news-card { transition: all 0.3s ease; }
+        .news-card:hover { transform: translateY(-8px); }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <div id="mobileMenu" class="fixed inset-0 z-[100] bg-green-950 mobile-nav-transition translate-x-full lg:hidden flex flex-col p-8">
+        <div class="flex justify-between items-center mb-16">
+            <span class="text-white font-bold text-xl">Biu Forum</span>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col gap-8 text-3xl font-bold text-green-100/50">
+            <a href="index.html" onclick="toggleMenu()" class="hover:text-white transition">Home</a>
+            <a href="heritage.html" onclick="toggleMenu()" class="hover:text-white transition">Heritage</a>
+            <a href="news.html" onclick="toggleMenu()" class="hover:text-white transition">News</a>
+            <a href="events.html" onclick="toggleMenu()" class="hover:text-white transition">Events</a>
+            <a href="gallery.html" onclick="toggleMenu()" class="hover:text-white transition">Gallery</a>
+            <a href="admin/login.html" onclick="toggleMenu()" class="hover:text-white transition">Admin</a>
+        </nav>
+        <div class="mt-auto border-t border-white/10 pt-8">
+            <p class="text-green-400 text-sm font-bold uppercase mb-4 tracking-widest">Connect With Us</p>
+            <a href="tel:+234706758933" class="text-white text-xl font-bold tracking-tight">+234 706 758 9333</a>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-100 px-6 lg:px-20 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-lg shadow-green-200"><i class="fas fa-globe-africa"></i></div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-none tracking-tight">Biu Forum</h1>
+                    <p class="text-[10px] text-green-600 font-bold uppercase tracking-widest">Official Platform</p>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-500">
+                <a href="index.html" class="hover:text-green-700 transition">Home</a>
+                <a href="heritage.html" class="hover:text-green-700 transition">Heritage</a>
+                <a href="news.html" class="text-green-700">News</a>
+                <a href="events.html" class="hover:text-green-700 transition">Events</a>
+                <a href="gallery.html" class="hover:text-green-700 transition">Gallery</a>
+                <a href="tel:+234706758933" class="text-slate-900 border-l pl-6 border-slate-200"><i class="fas fa-phone mr-2 text-green-600"></i>+234 706 758 9333</a>
+                <a href="admin/login.html" class="bg-green-700 text-white px-8 py-3 rounded-full hover:bg-slate-900 transition-all shadow-lg shadow-green-100">Admin</a>
+            </div>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-2xl text-slate-800"><i class="fas fa-bars-staggered"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-6 lg:px-20 bg-gradient-to-b from-blue-50 to-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-blue-100 px-4 py-2 rounded-full text-blue-700 text-xs font-bold uppercase tracking-widest mb-6">
+                <i class="fas fa-newspaper"></i> Latest News
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">Community News & Announcements</h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto">Stay informed about the latest updates, developments, and important announcements from the Biu community.</p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 lg:px-20 max-w-7xl mx-auto">
+        <div class="mb-12">
+            <h3 class="text-lg font-bold mb-6 text-slate-900">Filter by Category</h3>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="filterCategory('all')" class="category-btn active px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-green-700">All News</button>
+                <button onclick="filterCategory('development')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Development</button>
+                <button onclick="filterCategory('education')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Education</button>
+                <button onclick="filterCategory('culture')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Culture</button>
+                <button onclick="filterCategory('health')" class="category-btn px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest border-2 border-slate-200 text-slate-600">Health</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="development">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Infrastructure Development">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Development</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 20, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">Empowering Local Artisans: New Grants Announced</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">The Biu Forum committee has launched a groundbreaking initiative offering grants to support local craftsmen and small businesses. This program aims to preserve traditional crafts while creating economic opportunities...</p>
+                    <button onclick="readArticle('empowering-local-artisans')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="education">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Scholarship Program">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Education</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 18, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">Scholarship Program Opens for Biu Students Worldwide</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Applications are now open for the prestigious Biu Forum Educational Excellence scholarship program. We're offering up to 50 scholarships to deserving students pursuing higher education at accredited institutions...</p>
+                    <button onclick="readArticle('scholarship-program')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="culture">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Cultural Festival">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Culture</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 15, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">Cultural Heritage Summit Concludes Successfully</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Over 500 Biu citizens gathered for our annual Cultural Heritage Summit to celebrate traditions and plan preservation initiatives. The three-day event featured workshops, exhibitions, and performances highlighting our rich heritage...</p>
+                    <button onclick="readArticle('heritage-summit')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="health">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Health Initiative">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Health</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 12, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">Community Health Outreach Program Launched</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">The Biu Forum has launched a comprehensive community health initiative offering free medical check-ups, health education, and wellness programs. Monthly clinics will be held in different locations...</p>
+                    <button onclick="readArticle('health-program')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="development">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="Infrastructure">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Development</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 8, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">Infrastructure Development Project Updates</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Progress report on ongoing infrastructure projects including road rehabilitation, water supply expansion, and electricity distribution. Current completion rate stands at 65% with completion expected by Q2...</p>
+                    <button onclick="readArticle('infrastructure-update')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+
+            <article class="news-card bg-white rounded-[2rem] overflow-hidden border-2 border-slate-200 hover:border-green-200 shadow-lg" data-category="education">
+                <img src="https://images.unsplash.com/photo-1427504494785-cdea0d4ea4a0?q=80&w=1000&auto=format&fit=crop" class="w-full h-64 object-cover" alt="School Building">
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Education</span>
+                        <span class="text-slate-500 text-sm font-semibold">Feb 5, 2026</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-900">New Educational Center Opens in Biu Town</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">A state-of-the-art educational facility featuring modern classrooms, computer labs, and library services has officially opened. The center will serve students and community members with quality educational resources...</p>
+                    <button onclick="readArticle('educational-center')" class="text-green-700 font-bold text-sm hover:text-green-800 transition">Read Full Article <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                </div>
+            </article>
+        </div>
+
+        <div class="text-center">
+            <button class="bg-slate-900 text-white px-12 py-4 rounded-full font-bold hover:bg-green-700 transition-all">Load More Articles</button>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 lg:px-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl lg:text-5xl font-black mb-6 text-slate-900">Subscribe to Updates</h2>
+            <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto">Get the latest news and announcements delivered directly to your inbox.</p>
+            <form class="max-w-md mx-auto flex gap-3" onsubmit="event.preventDefault(); subscribeNews();">
+                <input type="email" placeholder="Your email address" class="px-6 py-4 rounded-full flex-1 focus:outline-none font-medium text-slate-900 border-2 border-slate-200 focus:border-green-700" required>
+                <button type="submit" class="bg-green-700 text-white px-8 py-4 rounded-full font-bold hover:bg-green-800 transition whitespace-nowrap">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-24 px-6 lg:px-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-4 gap-16">
+            <div class="col-span-1 lg:col-span-2">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="h-12 w-12 bg-green-700 rounded-xl flex items-center justify-center text-white shadow-xl"><i class="fas fa-globe-africa"></i></div>
+                    <span class="text-white font-black text-2xl tracking-tighter">Biu Forum</span>
+                </div>
+                <p class="max-w-sm text-lg mb-10 leading-relaxed font-light italic">"Uniting the Biu community across Nigeria and the Diaspora."</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-green-600 transition text-white"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Platform</h5>
+                <ul class="space-y-4 text-sm font-semibold">
+                    <li><a href="index.html" class="hover:text-green-400 transition">Home</a></li>
+                    <li><a href="news.html" class="hover:text-green-400 transition">News</a></li>
+                    <li><a href="events.html" class="hover:text-green-400 transition">Events</a></li>
+                    <li><a href="gallery.html" class="hover:text-green-400 transition">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Support</h5>
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <i class="fas fa-phone text-green-500 mt-1"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-1">Call</p>
+                            <a href="tel:+234706758933" class="text-white font-bold hover:text-green-400 transition">+234 706 758 9333</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-24 pt-10 text-center text-[10px] font-bold uppercase tracking-[0.2em]">
+            <p>© 2026 Biu Forum Platform. Keeping the community informed and connected.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('translate-x-full');
+        }
+
+        function filterCategory(category) {
+            const articles = document.querySelectorAll('.news-card');
+            const buttons = document.querySelectorAll('.category-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active', 'border-green-700', 'bg-green-700', 'text-white'));
+            event.target.classList.add('active', 'border-green-700', 'bg-green-700', 'text-white');
+
+            articles.forEach(article => {
+                if (category === 'all' || article.dataset.category === category) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+
+        function readArticle(slug) {
+            alert(`Opening article: ${slug}\n\nFull article page would load here.`);
+        }
+
+        function subscribeNews() {
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}!\n\nYou'll receive news updates in your inbox.`);
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>
